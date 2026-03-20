@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Parent Spring Boot Starter POM - provides default configuration for Spring Boot apps -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.7.14</version> <!-- LTS version for stability -->
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+
+    <!-- Project Coordinates -->
+    <groupId>com.datacenterbooking</groupId>
+    <artifactId>databooking-platform</artifactId>
+    <version>0.0.1-SNAPSHOT</version> <!-- 0.0.1 is initial version, SNAPSHOT = development build -->
+
+    <!-- Project Metadata -->
+    <name>Data Center Booking Platform</name>
+    <description>Spring Boot platform for data center service bookings</description>
+
+    <!-- Java Version Configuration -->
+    <properties>
+        <!-- Target Java version for compilation and runtime -->
+        <java.version>11</java.version>
+        <!-- Project encoding -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Maven compiler version -->
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+    </properties>
+
+    <!-- Dependencies: Libraries this project uses -->
+    <dependencies>
+        <!-- ========== Web and REST API ========== -->
+        <!-- Spring Web Starter: provides Spring MVC, REST controllers, embedded Tomcat -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <!-- Automatically excludes Log4J in favor of Logback -->
+        </dependency>
+
+        <!-- ========== Database and ORM ========== -->
+        <!-- Spring Data JPA: provides Repository pattern and database abstraction -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- H2 In-Memory Database: lightweight SQL database for development and testing -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <!-- scope=runtime means it's only used when running, not needed for compilation -->
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ========== Email Sending ========== -->
+        <!-- Spring Mail Starter: provides JavaMailSender for SMTP email -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-mail</artifactId>
+        </dependency>
+
+        <!-- ========== Payment Processing ========== -->
+        <!-- Stripe Java SDK: official library for Stripe API integration -->
+        <dependency>
+            <groupId>com.stripe</groupId>
+            <artifactId>stripe-java</artifactId>
+            <version>20.15.0</version> <!-- Stable version compatible with Java 11 -->
+        </dependency>
+
+        <!-- ========== SMS Notifications ========== -->
+        <!-- Twilio Java SDK: official library for SMS/voice integrations -->
+        <dependency>
+            <groupId>com.twilio.sdk</groupId>
+            <artifactId>twilio</artifactId>
+            <version>8.10.0</version> <!-- Compatible with Java 11 -->
+        </dependency>
+
+        <!-- ========== Development Tools ========== -->
+        <!-- Spring Boot DevTools: auto-restart, live reload, profiler support -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <!-- optional=true means it won't be included in production JAR -->
+            <optional>true</optional>
+        </dependency>
+
+        <!-- ========== Testing ========== -->
+        <!-- Spring Boot Test Starter: JUnit 5, Mockito, AssertJ for unit/integration tests -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <!-- scope=test means only used during testing, not in production -->
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Lombok: Reduces boilerplate (auto-generates getters, setters, constructors) -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <!-- Build Configuration -->
+    <build>
+        <!-- Plugins: extend Maven build process -->
+        <plugins>
+            <!-- Spring Boot Maven Plugin: packages app as executable JAR, run local server -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Include Lombok in compilation -->
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+            <!-- Maven Compiler Plugin: compiles Java source code -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>11</source>
+                    <target>11</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

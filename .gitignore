@@ -1,0 +1,130 @@
+# .gitignore - Files to ignore in version control
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.asc
+
+# Spring Boot
+*.log
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/
+
+# Build artifacts
+*.class
+*.jar
+*.exploded
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# IDE Settings
+*.ipt
+*.iml
+*.iws
+.classpath
+.project
+.settings/
+
+# Application logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files with sensitive data
+.env
+.env.local
+*.properties.local
+
+# Database files (H2)
+*.db
+*.mv.db
+*.trace.db
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Node modules (if ever used)
+node_modules/
+npm-debug.log
+
+# Gradle (if ever used)
+.gradle/
+gradle-wrapper.jar
+
+# IntelliJ
+*.iml
+out/
+
+# Compiler output
+*.class
+*.jar
+*.war
+*.ear
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
+
+# Local configuration (don't commit secrets!)
+application-local.yml
+application-dev.yml
+secrets.md
+.env
+
+# IDE workspace files
+workspace.xml
+*.o
+*.a
+*.so
+
+# Compiled Python files
+*.pyc
+__pycache__/
+
+# Package managers
+Pipfile.lock
+yarn.lock
+
+# Build output
+dist/
+build/
+*.egg-info/
+
+# OS backup files
+*.bak
+*.swp
+*.backup
+
+# Generated API keys or credentials
+*_key.txt
+*_secret.txt
+credentials.json
+
+# Docker (if using)
+.dockerignore
+docker-compose.override.yml
+
+# Testing
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+env/
+ENV/

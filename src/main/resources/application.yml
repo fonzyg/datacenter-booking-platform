@@ -1,0 +1,123 @@
+# =========================================================================
+# Spring Boot Application Configuration
+# This file contains all configuration for the Data Center Booking Platform
+# Environment variables override these defaults for sensitive data
+# =========================================================================
+
+# Server Configuration
+server:
+  port: 8080 # Port where the application listens for HTTP requests
+  servlet:
+    context-path: / # Root path for all endpoints
+
+# Spring Framework Configuration
+spring:
+  # Application name shown in logs and monitoring
+  application:
+    name: DataCenterBooking
+
+  # JPA/Hibernate ORM Configuration
+  jpa:
+    hibernate:
+      # ddl-auto strategies:
+      # - create-drop: Recreate schema on startup and drop on shutdown (DEVELOPMENT ONLY)
+      # - update: Modify existing schema (safer for production)
+      # - validate: Check schema matches entities (production recommended)
+      ddl-auto: create-drop
+
+    # Show SQL queries in console for debugging
+    show-sql: true
+    
+    # Pretty-print SQL for readability
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.H2Dialect
+
+  # H2 In-Memory Database (Development)
+  # This creates a database entirely in RAM, no persistence between restarts
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: # Empty password for dev
+
+  # H2 Console - View database contents at http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+
+  # Mail Configuration
+  # For Gmail: use "smtp.gmail.com" and enable "Less secure app access"
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com} # Environment variable or default to Gmail
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:your-email@gmail.com} # Set via environment variable
+    password: ${MAIL_PASSWORD:your-password} # Set via environment variable
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enabled: true
+            required: true
+
+# Stripe Payment Gateway Configuration
+# Get these values from https://dashboard.stripe.com/apikeys
+stripe:
+  # API Secret Key - NEVER put real key in this file, use environment variable
+  secret-key: ${STRIPE_SECRET_KEY:sk_test_placeholder} # Replace with real key from env
+  
+  # Webhook Signing Secret - used to verify webhooks come from Stripe
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_test_placeholder} # Replace with real key from env
+
+# Twilio SMS Configuration
+# Get these values from https://www.twilio.com/console
+twilio:
+  # Twilio Account SID
+  account-sid: ${TWILIO_ACCOUNT_SID:ACzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz} # Replace with real value
+  
+  # Twilio Auth Token (like password)
+  auth-token: ${TWILIO_AUTH_TOKEN:your_twilio_auth_token} # Replace with real token
+  
+  # Your Twilio phone number for sending SMS (must be verified in Twilio)
+  phone-number: ${TWILIO_PHONE_NUMBER:+1234567890} # Replace with your Twilio number
+
+# Logging Configuration
+logging:
+  level:
+    # Spring framework logging level
+    org.springframework: INFO
+    
+    # Hibernate/JPA logging
+    org.hibernate: DEBUG
+    
+    # Our application logging
+    com.datacenterbooking: DEBUG
+
+# =========================================================================
+# ENVIRONMENT SETUP INSTRUCTIONS:
+# =========================================================================
+# Set these environment variables before running the application:
+#
+# Linux/Mac:
+#   export STRIPE_SECRET_KEY="sk_test_xxxx"
+#   export STRIPE_WEBHOOK_SECRET="whsec_xxxx"
+#   export TWILIO_ACCOUNT_SID="ACxxxx"
+#   export TWILIO_AUTH_TOKEN="your_token"
+#   export TWILIO_PHONE_NUMBER="+1234567890"
+#   export MAIL_USERNAME="your-email@gmail.com"
+#   export MAIL_PASSWORD="your-app-password"
+#   java -jar target/datacenter-booking-0.0.1.jar
+#
+# Windows PowerShell:
+#   $env:STRIPE_SECRET_KEY="sk_test_xxxx"
+#   $env:STRIPE_WEBHOOK_SECRET="whsec_xxxx"
+#   $env:TWILIO_ACCOUNT_SID="ACxxxx"
+#   $env:TWILIO_AUTH_TOKEN="your_token"
+#   $env:TWILIO_PHONE_NUMBER="+1234567890"
+#   $env:MAIL_USERNAME="your-email@gmail.com"
+#   $env:MAIL_PASSWORD="your-app-password"
+#   java -jar target/datacenter-booking-0.0.1.jar
+#
+# =========================================================================
